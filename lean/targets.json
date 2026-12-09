@@ -24,6 +24,30 @@
           "value": "当只知道两个约化态时，这个问题检验由显式候选态给出的双体纠缠上界是否最优。"
         }
       },
+      "review": {
+        "boundary_cases": "The local spectral orders are weak and permit repeated eigenvalues and vanishing mu eigenvalues. The two comparisons between corresponding lambda and mu entries are strict. In this branch their sum comparison is automatically strict.",
+        "correspondence": {
+          "conclusion": "Each compatible state has negativity at most the negativity of the Eq. (27) candidate for those same parameters.",
+          "correspondence": "The Lean target quantifies over the ordered real parameters, then all complex joint density matrices with the two reductions. Its candidate expands to Eq. (30), and its final inequality compares the same trace-norm negativities.",
+          "definitions": "Eq. (30) specifies the Eq. (27) matrix. Eq. (4) uses the trace norm of the second-factor partial transpose. Eq. (36) identifies which factor each marginal traces out.",
+          "hypotheses": "The four real spectral parameters satisfy the nonnegative decreasing orders and the total ordering of Eq. (24), together with the two strict coordinate inequalities of Eq. (27). The comparison state has both prescribed marginal matrices and is positive semidefinite with trace one.",
+          "reviewer": "site-review-jlAdx6cG3CG40l2jMJEjDRx_-wAyyDQMRwgagnpAftA",
+          "scope": "The paper gives numerical evidence for global optimality. This registration covers Eq. (27) under its strict hypotheses. Section III.A also establishes a maximum internal to the structured family of Eq. (22).",
+          "source_statement": "The last paragraph of Section IV on page 7 conjectures global optimality for Eqs. (27) through (29). This registration fixes the Eq. (27) branch, with the ordered marginals of Eq. (24)."
+        },
+        "dependencies": "The target imports Mathlib for finite complex matrices, positivity, finite summation, real square roots and the continuous functional calculus square root. The paper supplies Eqs. (4), (24), (27), (30) and (36).",
+        "domains": "The parameter domain is real. The joint carrier has rows and columns indexed by the product of two copies of Fin 3, with complex entries. Each reduction is a complex three-by-three matrix.",
+        "evidence": {
+          "audit_sha256": "d884860b12262b333cc6d66479d6c94272d84ba1acea7c1a69a900a76f231825",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ddbd3bb7e404f51becebb7ece52faf426c4129748d56b8066b818882141e931"
+        },
+        "nonvacuity": "The prescribed matrices are density matrices, and their tensor product is a compatible density matrix for every admissible parameter tuple. The fixed upstream instance at lambda = (47, 4)/100 and mu = (5, 1)/100 has both strict branch inequalities.",
+        "preparer": "site-publication-c1260c627d64a50695fa8d84cf9792773111af48",
+        "reviewer": "site-review-jlAdx6cG3CG40l2jMJEjDRx_-wAyyDQMRwgagnpAftA",
+        "source_sha256": "bbbc789177a5263b5717efc2f25e046fdbd0598194c1bc033fdcb5e0d4d46bcb",
+        "target_digest": "35e8463a1b358901752724aa245b52a214fc387e5d1d3bbb02892ae19c8b2bf7"
+      },
       "source": {
         "authors": [
           "Giuseppe Baio",
@@ -38,7 +62,7 @@
         "revision": "c1260c627d64a50695fa8d84cf9792773111af48",
         "sha256": "bbbc789177a5263b5717efc2f25e046fdbd0598194c1bc033fdcb5e0d4d46bcb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35e8463a1b358901752724aa245b52a214fc387e5d1d3bbb02892ae19c8b2bf7"
     }
   }
