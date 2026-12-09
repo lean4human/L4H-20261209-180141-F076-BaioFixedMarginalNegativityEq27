@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180141-F076-BaioFixedMarginalNegativityEq27",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "On $\\mathbb{C}^3\\otimes\\mathbb{C}^3$, let the two prescribed marginals be\n$$\n\\rho_A=\\operatorname{diag}(1-\\lambda_1-\\lambda_2,\\lambda_1,\\lambda_2),\\qquad\n\\rho_B=\\operatorname{diag}(1-\\mu_1-\\mu_2,\\mu_1,\\mu_2).\n$$\nIn the parameter region below, the candidate from Eq. (27) has the following form in the computational basis.\n$$\n\\begin{aligned}\n|\\phi\\rangle&=\\sqrt{1-\\lambda_1-\\lambda_2}\\,|00\\rangle\n+\\sqrt{\\mu_1}\\,|11\\rangle+\\sqrt{\\mu_2}\\,|22\\rangle,\\\\\n\\sigma&=|\\phi\\rangle\\langle\\phi|\n+(\\lambda_1-\\mu_1)|10\\rangle\\langle10|\n+(\\lambda_2-\\mu_2)|20\\rangle\\langle20|.\n\\end{aligned}\n$$\nWrite $N(X)=\\tfrac12(\\|X^{\\Gamma_B}\\|_1-1)$ for the negativity. For every choice of the four parameters satisfying the stated conditions, does every density matrix $R$ with $\\operatorname{Tr}_B R=\\rho_A$ and $\\operatorname{Tr}_A R=\\rho_B$ satisfy $N(R)\\le N(\\sigma)$?",
+          "title": "Baio et al.’s fixed-marginal negativity conjecture for two qutrits, Eq. (27)",
+          "value": "The question tests whether an explicit candidate gives a sharp upper bound on bipartite entanglement when only the two reduced states are known."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ 上，给定两个边缘态\n$$\n\\rho_A=\\operatorname{diag}(1-\\lambda_1-\\lambda_2,\\lambda_1,\\lambda_2),\\qquad\n\\rho_B=\\operatorname{diag}(1-\\mu_1-\\mu_2,\\mu_1,\\mu_2).\n$$\n在下述参数区域内，式 (27) 的候选态在计算基下可写为\n$$\n\\begin{aligned}\n|\\phi\\rangle&=\\sqrt{1-\\lambda_1-\\lambda_2}\\,|00\\rangle\n+\\sqrt{\\mu_1}\\,|11\\rangle+\\sqrt{\\mu_2}\\,|22\\rangle,\\\\\n\\sigma&=|\\phi\\rangle\\langle\\phi|\n+(\\lambda_1-\\mu_1)|10\\rangle\\langle10|\n+(\\lambda_2-\\mu_2)|20\\rangle\\langle20|.\n\\end{aligned}\n$$\n记负性为 $N(X)=\\tfrac12(\\|X^{\\Gamma_B}\\|_1-1)$。对每组满足所列条件的参数，是否每个满足 $\\operatorname{Tr}_B R=\\rho_A$ 和 $\\operatorname{Tr}_A R=\\rho_B$ 的密度矩阵 $R$ 都满足 $N(R)\\le N(\\sigma)$？",
+          "title": "Baio 等人的双三能级固定边缘态负性猜想（式 (27)）",
+          "value": "当只知道两个约化态时，这个问题检验由显式候选态给出的双体纠缠上界是否最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giuseppe Baio",
+          "Dariusz Chruściński",
+          "Paweł Horodecki",
+          "Antonino Messina",
+          "Gniewomir Sarbicki"
+        ],
+        "locator": "arXiv:1904.07650v2, § IV, p. 7, last paragraph. The branch in § III.A is defined by Eqs. (24) and (27), p. 4, with matrix (30), p. 5. Negativity is Eq. (4), p. 1.",
+        "path": "README.md",
+        "prior_credit": "Baio, Chruściński, Horodecki, Messina and Sarbicki construct the candidate in § III.A and report numerical evidence for global optimality in § IV. The cited TrureTuring declaration supplies a formal counterexample for Eq. (27) with the same two prescribed marginals.",
+        "revision": "c1260c627d64a50695fa8d84cf9792773111af48",
+        "sha256": "bbbc789177a5263b5717efc2f25e046fdbd0598194c1bc033fdcb5e0d4d46bcb"
+      },
+      "state": "preparing",
+      "target_digest": "35e8463a1b358901752724aa245b52a214fc387e5d1d3bbb02892ae19c8b2bf7"
+    }
+  }
 }
