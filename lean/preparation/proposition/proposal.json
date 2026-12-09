@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "On $\\mathbb{C}^3\\otimes\\mathbb{C}^3$, let the two prescribed marginals be",
+      "id": "joint-domain",
+      "lean_fragment": "abbrev BaioFixedMarginal.JointMatrix := Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_A=\\operatorname{diag}(1-\\lambda_1-\\lambda_2,\\lambda_1,\\lambda_2),\\qquad\n\\rho_B=\\operatorname{diag}(1-\\mu_1-\\mu_2,\\mu_1,\\mu_2).",
+      "id": "ordered-marginals",
+      "lean_fragment": "noncomputable def BaioFixedMarginal.orderedMarginal (x₁ x₂ : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=\n  diagonal ![((1 - x₁ - x₂ : ℝ) : ℂ), (x₁ : ℂ), (x₂ : ℂ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four parameters are real and satisfy\n$$0\\le\\lambda_2\\le\\lambda_1\\le 1-\\lambda_1-\\lambda_2,\\qquad\n0\\le\\mu_2\\le\\mu_1\\le 1-\\mu_1-\\mu_2,$$\n$$\\mu_1+\\mu_2\\le\\lambda_1+\\lambda_2,\\qquad\n\\mu_1<\\lambda_1,\\qquad \\mu_2<\\lambda_2.$$",
+      "id": "parameter-region",
+      "lean_fragment": "  ∀ (l₁ l₂ m₁ m₂ : ℝ),\n    l₂ ≤ l₁ → l₁ ≤ 1 - l₁ - l₂ → 0 ≤ l₂ →\n    m₂ ≤ m₁ → m₁ ≤ 1 - m₁ - m₂ → 0 ≤ m₂ →\n    m₁ + m₂ ≤ l₁ + l₂ → m₁ < l₁ → m₂ < l₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\n|\\phi\\rangle&=\\sqrt{1-\\lambda_1-\\lambda_2}\\,|00\\rangle\n+\\sqrt{\\mu_1}\\,|11\\rangle+\\sqrt{\\mu_2}\\,|22\\rangle,\\\\\n\\sigma&=|\\phi\\rangle\\langle\\phi|\n+(\\lambda_1-\\mu_1)|10\\rangle\\langle10|\n+(\\lambda_2-\\mu_2)|20\\rangle\\langle20|.\n\\end{aligned}",
+      "id": "candidate",
+      "lean_fragment": "noncomputable def BaioFixedMarginal.candidate (l₁ l₂ m₁ m₂ : ℝ) :\n    BaioFixedMarginal.JointMatrix :=\n  let φ : Fin 3 × Fin 3 → ℂ := Function.uncurry\n    ![![(Real.sqrt (1 - l₁ - l₂) : ℂ), 0, 0],\n      ![0, (Real.sqrt m₁ : ℂ), 0], ![0, 0, (Real.sqrt m₂ : ℂ)]]\n  vecMulVec φ (star φ) + diagonal (Function.uncurry\n    ![![0, 0, 0], ![((l₁ - m₁ : ℝ) : ℂ), 0, 0], ![((l₂ - m₂ : ℝ) : ℂ), 0, 0]])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one.",
+      "id": "density",
+      "lean_fragment": "def BaioFixedMarginal.IsDensity (R : BaioFixedMarginal.JointMatrix) : Prop :=\n  R.PosSemidef ∧ R.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\operatorname{Tr}_B$ traces out the second qutrit, and $\\operatorname{Tr}_A$ traces out the first.",
+      "id": "partial-traces",
+      "lean_fragment": "/-- The state on A, obtained by tracing out B. -/\nnoncomputable def BaioFixedMarginal.partialTraceRight (R : BaioFixedMarginal.JointMatrix) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  fun a c => ∑ b, R (a, b) (c, b)\n\n/-- The state on B, obtained by tracing out A. -/\nnoncomputable def BaioFixedMarginal.partialTraceLeft (R : BaioFixedMarginal.JointMatrix) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  fun b d => ∑ a, R (a, b) (a, d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the product basis, the partial transpose on the second qutrit is $(X^{\\Gamma_B})_{(i,j),(k,l)}=X_{(i,l),(k,j)}$. The trace norm $\\|Y\\|_1$ is the sum of the singular values of $Y$.",
+      "id": "negativity",
+      "lean_fragment": "/-- Partial transposition on the second tensor factor. -/\ndef BaioFixedMarginal.partialTranspose (R : BaioFixedMarginal.JointMatrix) :\n    BaioFixedMarginal.JointMatrix :=\n  fun p q => R (p.1, q.2) (q.1, p.2)\n\n/-- The trace norm is the trace of the positive square root of `Aᴴ * A`. -/\nnoncomputable def BaioFixedMarginal.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- Negativity as defined in Eq. (4). -/\nnoncomputable def BaioFixedMarginal.negativity (R : BaioFixedMarginal.JointMatrix) : ℝ :=\n  (BaioFixedMarginal.traceNorm (BaioFixedMarginal.partialTranspose R) - 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N(X)=\\tfrac12(\\|X^{\\Gamma_B}\\|_1-1)$ for the negativity. For every choice of the four parameters satisfying the stated conditions, does every density matrix $R$ with $\\operatorname{Tr}_B R=\\rho_A$ and $\\operatorname{Tr}_A R=\\rho_B$ satisfy $N(R)\\le N(\\sigma)$?",
+      "id": "global-upper-bound",
+      "lean_fragment": "    ∀ R : BaioFixedMarginal.JointMatrix,\n      BaioFixedMarginal.IsDensity R →\n      BaioFixedMarginal.partialTraceRight R = BaioFixedMarginal.orderedMarginal l₁ l₂ →\n      BaioFixedMarginal.partialTraceLeft R = BaioFixedMarginal.orderedMarginal m₁ m₂ →\n      BaioFixedMarginal.negativity R ≤\n        BaioFixedMarginal.negativity (BaioFixedMarginal.candidate l₁ l₂ m₁ m₂)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1260c627d64a50695fa8d84cf9792773111af48",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes the Eq. (27) branch testable as a universal upper bound on the negativity of all compatible two-qutrit density matrices.",
+      "credit": "Giuseppe Baio, Dariusz Chruściński, Paweł Horodecki, Antonino Messina, and Gniewomir Sarbicki formulated the conjecture in 2019. The separately cited TrureTuring declaration supplies the formal counterexample for Eq. (27).",
+      "motivation": "With both reduced density matrices fixed, the largest attainable joint negativity quantifies how much entanglement those local data allow.",
+      "statement": "On $\\mathbb{C}^3\\otimes\\mathbb{C}^3$, let the two prescribed marginals be\n$$\n\\rho_A=\\operatorname{diag}(1-\\lambda_1-\\lambda_2,\\lambda_1,\\lambda_2),\\qquad\n\\rho_B=\\operatorname{diag}(1-\\mu_1-\\mu_2,\\mu_1,\\mu_2).\n$$\nIn the parameter region below, the candidate from Eq. (27) has the following form in the computational basis.\n$$\n\\begin{aligned}\n|\\phi\\rangle&=\\sqrt{1-\\lambda_1-\\lambda_2}\\,|00\\rangle\n+\\sqrt{\\mu_1}\\,|11\\rangle+\\sqrt{\\mu_2}\\,|22\\rangle,\\\\\n\\sigma&=|\\phi\\rangle\\langle\\phi|\n+(\\lambda_1-\\mu_1)|10\\rangle\\langle10|\n+(\\lambda_2-\\mu_2)|20\\rangle\\langle20|.\n\\end{aligned}\n$$\nWrite $N(X)=\\tfrac12(\\|X^{\\Gamma_B}\\|_1-1)$ for the negativity. For every choice of the four parameters satisfying the stated conditions, does every density matrix $R$ with $\\operatorname{Tr}_B R=\\rho_A$ and $\\operatorname{Tr}_A R=\\rho_B$ satisfy $N(R)\\le N(\\sigma)$?",
+      "title": "Baio et al.’s fixed-marginal negativity conjecture for two qutrits, Eq. (27)"
+    },
+    "zh": {
+      "contribution": "冻结命题将式 (27) 的分支写成关于所有兼容双三能级密度矩阵的全称负性上界，可据此证明或否证该分支。",
+      "credit": "Giuseppe Baio、Dariusz Chruściński、Paweł Horodecki、Antonino Messina 与 Gniewomir Sarbicki 于 2019 年提出猜想。另引的 TrureTuring 声明给出式 (27) 分支的形式化反例。",
+      "motivation": "给定两个约化密度矩阵时，联合态可达到的最大负性刻画局部信息所允许的纠缠程度。",
+      "statement": "在 $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ 上，给定两个边缘态\n$$\n\\rho_A=\\operatorname{diag}(1-\\lambda_1-\\lambda_2,\\lambda_1,\\lambda_2),\\qquad\n\\rho_B=\\operatorname{diag}(1-\\mu_1-\\mu_2,\\mu_1,\\mu_2).\n$$\n在下述参数区域内，式 (27) 的候选态在计算基下可写为\n$$\n\\begin{aligned}\n|\\phi\\rangle&=\\sqrt{1-\\lambda_1-\\lambda_2}\\,|00\\rangle\n+\\sqrt{\\mu_1}\\,|11\\rangle+\\sqrt{\\mu_2}\\,|22\\rangle,\\\\\n\\sigma&=|\\phi\\rangle\\langle\\phi|\n+(\\lambda_1-\\mu_1)|10\\rangle\\langle10|\n+(\\lambda_2-\\mu_2)|20\\rangle\\langle20|.\n\\end{aligned}\n$$\n记负性为 $N(X)=\\tfrac12(\\|X^{\\Gamma_B}\\|_1-1)$。对每组满足所列条件的参数，是否每个满足 $\\operatorname{Tr}_B R=\\rho_A$ 和 $\\operatorname{Tr}_A R=\\rho_B$ 的密度矩阵 $R$ 都满足 $N(R)\\le N(\\sigma)$？",
+      "title": "Baio 等人的双三能级固定边缘态负性猜想（式 (27)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180141-F076-BaioFixedMarginalNegativityEq27",
+  "review_scope": {
+    "boundary_cases": "The local spectral orders are weak and permit repeated eigenvalues and vanishing mu eigenvalues. The two comparisons between corresponding lambda and mu entries are strict. In this branch their sum comparison is automatically strict.",
+    "correspondence": {
+      "conclusion": "Each compatible state has negativity at most the negativity of the Eq. (27) candidate for those same parameters.",
+      "correspondence": "The Lean target quantifies over the ordered real parameters, then all complex joint density matrices with the two reductions. Its candidate expands to Eq. (30), and its final inequality compares the same trace-norm negativities.",
+      "definitions": "Eq. (30) specifies the Eq. (27) matrix. Eq. (4) uses the trace norm of the second-factor partial transpose. Eq. (36) identifies which factor each marginal traces out.",
+      "hypotheses": "The four real spectral parameters satisfy the nonnegative decreasing orders and the total ordering of Eq. (24), together with the two strict coordinate inequalities of Eq. (27). The comparison state has both prescribed marginal matrices and is positive semidefinite with trace one.",
+      "reviewer": "site-review-jlAdx6cG3CG40l2jMJEjDRx_-wAyyDQMRwgagnpAftA",
+      "scope": "The paper gives numerical evidence for global optimality. This registration covers Eq. (27) under its strict hypotheses. Section III.A also establishes a maximum internal to the structured family of Eq. (22).",
+      "source_statement": "The last paragraph of Section IV on page 7 conjectures global optimality for Eqs. (27) through (29). This registration fixes the Eq. (27) branch, with the ordered marginals of Eq. (24)."
+    },
+    "dependencies": "The target imports Mathlib for finite complex matrices, positivity, finite summation, real square roots and the continuous functional calculus square root. The paper supplies Eqs. (4), (24), (27), (30) and (36).",
+    "domains": "The parameter domain is real. The joint carrier has rows and columns indexed by the product of two copies of Fin 3, with complex entries. Each reduction is a complex three-by-three matrix.",
+    "nonvacuity": "The prescribed matrices are density matrices, and their tensor product is a compatible density matrix for every admissible parameter tuple. The fixed upstream instance at lambda = (47, 4)/100 and mu = (5, 1)/100 has both strict branch inequalities.",
+    "preparer": "site-publication-c1260c627d64a50695fa8d84cf9792773111af48",
+    "reviewer": "site-review-jlAdx6cG3CG40l2jMJEjDRx_-wAyyDQMRwgagnpAftA",
+    "source_sha256": "bbbc789177a5263b5717efc2f25e046fdbd0598194c1bc033fdcb5e0d4d46bcb",
+    "target_digest": "35e8463a1b358901752724aa245b52a214fc387e5d1d3bbb02892ae19c8b2bf7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giuseppe Baio",
+      "Dariusz Chruściński",
+      "Paweł Horodecki",
+      "Antonino Messina",
+      "Gniewomir Sarbicki"
+    ],
+    "locator": "arXiv:1904.07650v2, § IV, p. 7, last paragraph. The branch in § III.A is defined by Eqs. (24) and (27), p. 4, with matrix (30), p. 5. Negativity is Eq. (4), p. 1.",
+    "path": "README.md",
+    "prior_credit": "Baio, Chruściński, Horodecki, Messina and Sarbicki construct the candidate in § III.A and report numerical evidence for global optimality in § IV. The cited TrureTuring declaration supplies a formal counterexample for Eq. (27) with the same two prescribed marginals.",
+    "revision": "c1260c627d64a50695fa8d84cf9792773111af48",
+    "sha256": "bbbc789177a5263b5717efc2f25e046fdbd0598194c1bc033fdcb5e0d4d46bcb"
+  },
+  "source_digest": "bbbc789177a5263b5717efc2f25e046fdbd0598194c1bc033fdcb5e0d4d46bcb",
+  "sources": {
+    "README.md": {
+      "sha256": "bbbc789177a5263b5717efc2f25e046fdbd0598194c1bc033fdcb5e0d4d46bcb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\nabbrev BaioFixedMarginal.JointMatrix := Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ\n\n/-- The ordered diagonal marginal in Eq. (24). -/\nnoncomputable def BaioFixedMarginal.orderedMarginal (x₁ x₂ : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=\n  diagonal ![((1 - x₁ - x₂ : ℝ) : ℂ), (x₁ : ℂ), (x₂ : ℂ)]\n\n/-- The candidate of Eq. (27), with entries as in Eq. (30). -/\nnoncomputable def BaioFixedMarginal.candidate (l₁ l₂ m₁ m₂ : ℝ) :\n    BaioFixedMarginal.JointMatrix :=\n  let φ : Fin 3 × Fin 3 → ℂ := Function.uncurry\n    ![![(Real.sqrt (1 - l₁ - l₂) : ℂ), 0, 0],\n      ![0, (Real.sqrt m₁ : ℂ), 0], ![0, 0, (Real.sqrt m₂ : ℂ)]]\n  vecMulVec φ (star φ) + diagonal (Function.uncurry\n    ![![0, 0, 0], ![((l₁ - m₁ : ℝ) : ℂ), 0, 0], ![((l₂ - m₂ : ℝ) : ℂ), 0, 0]])\n\ndef BaioFixedMarginal.IsDensity (R : BaioFixedMarginal.JointMatrix) : Prop :=\n  R.PosSemidef ∧ R.trace = 1\n\n/-- The state on A, obtained by tracing out B. -/\nnoncomputable def BaioFixedMarginal.partialTraceRight (R : BaioFixedMarginal.JointMatrix) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  fun a c => ∑ b, R (a, b) (c, b)\n\n/-- The state on B, obtained by tracing out A. -/\nnoncomputable def BaioFixedMarginal.partialTraceLeft (R : BaioFixedMarginal.JointMatrix) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  fun b d => ∑ a, R (a, b) (a, d)\n\n/-- Partial transposition on the second tensor factor. -/\ndef BaioFixedMarginal.partialTranspose (R : BaioFixedMarginal.JointMatrix) :\n    BaioFixedMarginal.JointMatrix :=\n  fun p q => R (p.1, q.2) (q.1, p.2)\n\n/-- The trace norm is the trace of the positive square root of `Aᴴ * A`. -/\nnoncomputable def BaioFixedMarginal.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- Negativity as defined in Eq. (4). -/\nnoncomputable def BaioFixedMarginal.negativity (R : BaioFixedMarginal.JointMatrix) : ℝ :=\n  (BaioFixedMarginal.traceNorm (BaioFixedMarginal.partialTranspose R) - 1) / 2\n\n/-- The fixed-marginal maximizing conjecture restricted to the region of Eq. (27). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (l₁ l₂ m₁ m₂ : ℝ),\n    l₂ ≤ l₁ → l₁ ≤ 1 - l₁ - l₂ → 0 ≤ l₂ →\n    m₂ ≤ m₁ → m₁ ≤ 1 - m₁ - m₂ → 0 ≤ m₂ →\n    m₁ + m₂ ≤ l₁ + l₂ → m₁ < l₁ → m₂ < l₂ →\n    ∀ R : BaioFixedMarginal.JointMatrix,\n      BaioFixedMarginal.IsDensity R →\n      BaioFixedMarginal.partialTraceRight R = BaioFixedMarginal.orderedMarginal l₁ l₂ →\n      BaioFixedMarginal.partialTraceLeft R = BaioFixedMarginal.orderedMarginal m₁ m₂ →\n      BaioFixedMarginal.negativity R ≤\n        BaioFixedMarginal.negativity (BaioFixedMarginal.candidate l₁ l₂ m₁ m₂)\n",
+    "state": "preparing",
+    "target_digest": "35e8463a1b358901752724aa245b52a214fc387e5d1d3bbb02892ae19c8b2bf7"
+  },
+  "target_id": "proposition"
+}
