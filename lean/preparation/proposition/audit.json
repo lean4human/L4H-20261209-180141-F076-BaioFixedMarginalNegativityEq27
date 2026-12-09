@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The matrix type includes all ranks, including singular and full-rank density matrices.",
+      "clause": "joint-domain",
+      "conclusion": "The upper bound is asserted for compatible density matrices of this dimension, as in the two-qutrit study.",
+      "definitions": "The product index enumerates the computational basis of the tensor product of the two complex three-dimensional spaces.",
+      "dependencies": "Mathlib finite matrices represent the joint space. Section IV discusses complex nine-by-nine joint matrices.",
+      "hypotheses": "Eligibility of a matrix is imposed by the density and partial-trace implications on this full carrier.",
+      "nonvacuity": "The product of the prescribed marginal density matrices supplies an element for each admissible tuple.",
+      "quantifiers": "The target ranges over every joint matrix R after the real spectral parameters have been fixed.",
+      "scope_and_credit": "Baio and coauthors ask for a global optimum over two-qutrit states with the prescribed marginals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak order admits degeneracies. A mu eigenvalue can vanish within the stated branch.",
+      "clause": "ordered-marginals",
+      "conclusion": "The resulting ordered marginal for lambda is on A and the ordered marginal for mu is on B.",
+      "definitions": "Each marginal is diagonal in its local basis, with first entry one minus the sum of the other two entries.",
+      "dependencies": "The diagonal matrix construction in Mathlib implements the coordinates of Eq. (24) on page 4.",
+      "hypotheses": "The decreasing nonnegative spectrum conditions apply independently to the lambda and mu marginals.",
+      "nonvacuity": "Each marginal has trace one by construction, and all of its diagonal entries are nonnegative.",
+      "quantifiers": "One fixed pair of marginal matrices is assigned to each admissible tuple before quantifying over R.",
+      "scope_and_credit": "The fixed marginal spectra and their ordered diagonal representatives come from Eq. (24) of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eigenvalue ties within either marginal and zero mu entries are allowed. Equality in either strict component comparison lies outside the branch.",
+      "clause": "parameter-region",
+      "conclusion": "The negativity upper bound is asserted for every tuple that passes the two ordering chains and the branch conditions.",
+      "definitions": "The two chained inequalities expand to three weak comparisons per marginal, including each smallest entry being nonnegative.",
+      "dependencies": "Section III.A, page 4, gives the common ordering with Eq. (24) and the two strict regional tests with Eq. (27).",
+      "hypotheses": "The ordering and total comparison of Eq. (24) are present along with both strict comparisons of Eq. (27).",
+      "nonvacuity": "The upstream tuple with lambda entries 47/100 and 4/100 and mu entries 5/100 and 1/100 belongs to this region.",
+      "quantifiers": "Four real variables are universally quantified, and the regional conditions are antecedents to the assertion about R.",
+      "scope_and_credit": "This clause specifies the Eq. (27) instance of the paper’s three-branch conjecture in Section IV.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vanishing mu eigenvalue zeroes its square-root term and corresponding outer-product entries in both representations.",
+      "clause": "candidate",
+      "conclusion": "The outer product and the diagonal correction reproduce the displayed candidate matrix of Eq. (30).",
+      "definitions": "The outer product contains the three correlated components and their adjoint, plus the diagonal weights at index pairs (1,0) and (2,0).",
+      "dependencies": "The vector outer product and diagonal constructor represent the Eq. (27) decomposition with the entries given in Eq. (30).",
+      "hypotheses": "The spectral ordering guarantees nonnegative radicands, and the strict branch inequalities make the two added weights positive.",
+      "nonvacuity": "The squared vector norm is one minus the total added diagonal weight. The resulting matrix has trace one and is positive semidefinite.",
+      "quantifiers": "One candidate is specified by the four parameters and is used for every compatible comparison state at that tuple.",
+      "scope_and_credit": "The Eq. (27) candidate and the Eq. (30) matrix are constructions by Baio and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness includes zero eigenvalues, and the trace condition admits both pure and mixed states.",
+      "clause": "density",
+      "conclusion": "Together with the two marginal equalities this gives exactly the class of comparison states in the source.",
+      "definitions": "The two components of IsDensity are positive semidefiniteness and the equality of the trace to one.",
+      "dependencies": "The target uses Mathlib matrix positivity and trace for the density conditions described with Eq. (23) on page 4.",
+      "hypotheses": "The positivity predicate and trace normalization are the standard conditions for a mixed state in the paper.",
+      "nonvacuity": "The tensor product of the given marginals is positive semidefinite with trace equal to the product of their unit traces.",
+      "quantifiers": "The density condition is applied separately to each universally quantified comparison matrix.",
+      "scope_and_credit": "Section IV maximizes over compatible density matrices. The numerical procedures there include rank restrictions for some searches.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite sums and equalities apply to singular as well as invertible marginals and comparison matrices.",
+      "clause": "partial-traces",
+      "conclusion": "The paired equalities place R in the set of compatible joint states used in the global optimization.",
+      "definitions": "The sum over index b retains the first pair of indices, and the sum over index a retains the second pair.",
+      "dependencies": "The finite sums realize the convention before Eq. (1) and the paired equations in the compatibility distance of Eq. (36).",
+      "hypotheses": "The required two values are the prescribed rho_A and rho_B. The corresponding Lean equalities use lambda and mu respectively.",
+      "nonvacuity": "Tracing the tensor product over either factor gives the other factor because the factor being traced has trace one.",
+      "quantifiers": "Both partial-trace equalities are imposed on the same comparison matrix for each admissible parameter tuple.",
+      "scope_and_credit": "The compatibility conditions used by Baio and coauthors are imposed on both reduced density matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero singular values contribute zero to the trace norm. The formula is defined for singular states and their partial transposes.",
+      "clause": "negativity",
+      "conclusion": "Negativity is one half of the trace norm of the partially transposed matrix minus one half.",
+      "definitions": "Second-factor transposition exchanges the second row and column indices. The trace of the positive square root of A adjoint times A sums its singular values.",
+      "dependencies": "The finite matrix transpose rule and Mathlib positive square root implement the operation and trace norm in Eq. (4).",
+      "hypotheses": "The inputs in the comparison are trace-one states, so the subtraction of one agrees with the normalization in Eq. (4).",
+      "nonvacuity": "The partially transposed product state remains positive semidefinite with trace one and has zero negativity.",
+      "quantifiers": "One definition of negativity applies to each comparison matrix R and to the candidate at the same tuple.",
+      "scope_and_credit": "The source’s symbol tau and the manuscript’s symbol Gamma_B denote partial transposition on subsystem B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate itself is an admissible comparison and yields equality. The strict branch conditions govern parameter boundaries separately.",
+      "clause": "global-upper-bound",
+      "conclusion": "The direction is negativity of R less than or equal to negativity of the candidate, with equality allowed.",
+      "definitions": "R is a joint state and sigma is the fixed Eq. (27) candidate with the same two marginals. Both sides use Eq. (4).",
+      "dependencies": "Section IV numerically maximizes negativity on the fixed-marginal set. Eq. (27) and Eq. (30) identify the candidate for this region.",
+      "hypotheses": "The density hypothesis and both prescribed partial-trace equalities appear as antecedents of the upper bound.",
+      "nonvacuity": "The candidate is positive semidefinite and its diagonal yields the fixed marginals, making the upper bound attained if the proposition holds.",
+      "quantifiers": "For all admissible real parameters and every compatible density matrix R, the single stated inequality must hold.",
+      "scope_and_credit": "The authors conjectured the global bound. The fixed TrureTuring result gives its negation for Eq. (27) by a compatible state with strictly greater negativity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ddbd3bb7e404f51becebb7ece52faf426c4129748d56b8066b818882141e931",
+  "repository": "lean4human/L4H-20261209-180141-F076-BaioFixedMarginalNegativityEq27",
+  "reviewer_operation": "site-review-jlAdx6cG3CG40l2jMJEjDRx_-wAyyDQMRwgagnpAftA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Eq. (27) branch of the Section IV conjecture is represented by all four ordered real parameters, all compatible joint density matrices, the exact candidate and the Eq. (4) inequality. Section III.A establishes optimality only within the Eq. (22) family, and Section IV gives numerical evidence on the full set. The target retains the positive universal assertion asked about in the paper, permitting the separately credited TrureTuring disproof.",
+  "source_digest": "bbbc789177a5263b5717efc2f25e046fdbd0598194c1bc033fdcb5e0d4d46bcb",
+  "target_id": "proposition"
+}
